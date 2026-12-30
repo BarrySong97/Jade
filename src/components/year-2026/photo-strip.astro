@@ -1,0 +1,64 @@
+---
+// 年终总结 2026：深圳、香港照片横滑带。左边和正文对齐，右边伸到屏幕边；电脑上可以按住拖
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+const files = import.meta.glob<ImageMetadata>("@/assets/year-2026/hk/*.jpg", {
+  eager: true,
+  import: "default",
+});
+const photos = Object.keys(files)
+  .sort()
+  .map((key) => files[key]);
+const alts = [
+  "火车车厢里，举着手机拍照",
+  "夜里亮着灯的高楼",
+  "香港街头的双层巴士",
+  "一盘烧腊",
+  "中环的石板街",
+  "手里的冰淇淋甜筒",
+  "维多利亚港边比了个耶",
+  "半山上的楼，天很阴",
+];
+---
+
+<div
+  id="photos"
+  role="region"
+  aria-label="深圳、香港的照片，左右滑动"
+  tabindex="0"
+  class="my-14 flex cursor-grab gap-3 overflow-x-auto overscroll-x-contain px-[calc((100%-min(680px,100vw-40px))/2)] [scrollbar-width:none] data-drag:cursor-grabbing"
+>
+  {
+    photos.map((photo, i) => (
+      <Image
+        src={photo}
+        alt={alts[i]}
+        height={920}
+        draggable="false"
+        class="h-[min(460px,104vw)] w-auto max-w-none flex-none rounded-md bg-[#e2e6df] select-none"
+      />
+    ))
+  }
+</div>
+
+<script>
+  const strip = document.querySelector<HTMLElement>("#photos")!;
+  let x: number | null = null;
+  let from = 0;
+  strip.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.button) return;
+    x = e.clientX;
+    from = strip.scrollLeft;
+    strip.setPointerCapture(e.pointerId);
+    strip.dataset.drag = "";
+  });
+  strip.addEventListener("pointermove", (e) => {
+    if (x !== null) strip.scrollLeft = from - (e.clientX - x);
+  });
+  for (const name of ["pointerup", "pointercancel"])
+    strip.addEventListener(name, () => {
+      x = null;
+      delete strip.dataset.drag;
+    });
+</script>

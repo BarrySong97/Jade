@@ -13,6 +13,7 @@
 - `home/` — 首页内容:`profile-intro.astro`(宽屏左文右图，手机人物图靠左置顶、简介随后)、`post-archive.astro`(按年份归档的文章列表)、`home-meadow.astro`(首页最底部全宽花草，详见下方)。
 - `layout/` — `header.tsx`(sticky 顶栏)、`footer.tsx`(版权信息、标语与博客 Git 仓库入口)。
 - `showcase/` — `/products` 与 `/photos` 展示页(详见下方子页)。
+- `year-2026/` — 2026 年终总结那一篇专用的画面与素材组件(详见下方)。
 - `webgl-viewer/` — WebGL 图片查看器引擎(缩放/平移/LOD/瓦片纹理),用于看大图(详见下方子页)。
 
 ## 数据流
@@ -53,6 +54,13 @@
 - [meadow-renderer.js](../../../src/components/home/meadow-renderer.js) 是首页与设计预览的共同真源；透明植物通过固定根部的二维网格轻微弯曲，新增可选图集采样/旋转供两只蝴蝶使用，仍只有一个 WebGL 上下文与时钟。自然排布来自 `src/lib/meadow-layout.mjs`，不在每帧重新随机；`meadow-wind.mjs` 统一植物风动与花头接触投影。
 - 页面边界和排布回归由 `pnpm test:meadow` 强制，见 [ADR-0006](../../decisions/0006-home-meadow.md)。
 - 用户决定首页只放花草和两色蝴蝶；猫与追逐逻辑留在 [原花草 demo](../../../examples/meadow/chase/README.md)。首页通过 `meadow-butterflies.mjs` 使用不同路线/频率、29/37 秒周期和不同候选花株，飞行、落花、起飞衔接，停驻跟随花头。没有控件、鼠标追逐或猫资源，见 [ADR-0010](../../decisions/0010-home-butterflies.md)。
+
+## 2026 年终总结
+
+- `year-2026/` 只供 [2026-overview](../../../src/content/blog/2026-overview.mdx) 使用，页面布局是 [YearReview.astro](../../../src/layouts/YearReview.astro)，由 frontmatter `template: "year-2026"` 选用，见 [ADR-0014](../../decisions/0014-year-review-2026.md)。
+- [scene.astro](../../../src/components/year-2026/scene.astro) 是五个 canvas 画面的共同容器与加载入口：打键盘 `typing.js`、流水线 `line.js`（配 `hand.js`、`arm.js`）、赌桌 `casino.js`、驾照 `license.js`、底部草原 `prairie.js`。不支持 WebGL 时对应位置留空，不影响阅读。
+- `car.astro` / `car.js` 是 36 张图拼的一圈车；`photo-strip.astro` 照片横滑；`photo.astro` 单张照片；`hill-video.astro` 视频；`reading-card.astro` 微信读书卡片。
+- 驾照和车只在第一次滑到时轻轻动一下，之后回滚不再动（用户要求）。
 
 ## 注意事项
 

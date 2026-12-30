@@ -1,6 +1,7 @@
 ---
 import { type CollectionEntry, getCollection, render } from "astro:content";
 import BlogPost from "../../layouts/BlogPost.astro";
+import YearReview from "../../layouts/YearReview.astro";
 import CodeWrapper from "@/components/blogs/code-wrapper.astro";
 import MdxImage from "@/components/blogs/mdx-image.astro";
 
@@ -42,12 +43,20 @@ const components = {
 };
 ---
 
-<BlogPost
-  {...post.data}
-  headings={headings}
-  readMin={readMin}
-  prev={prev}
-  next={next}
->
-  <Content components={components} />
-</BlogPost>
+{
+  post.data.template === "year-2026" ? (
+    <YearReview title={post.data.title} description={post.data.description}>
+      <Content components={components} />
+    </YearReview>
+  ) : (
+    <BlogPost
+      {...post.data}
+      headings={headings}
+      readMin={readMin}
+      prev={prev}
+      next={next}
+    >
+      <Content components={components} />
+    </BlogPost>
+  )
+}

@@ -1,0 +1,52 @@
+---
+/**
+ * @purpose 2026 年终总结的独立页面布局：浅色底、大标题、返回博客列表、底部草原
+ * @role 由 blogs/[...slug] 在 frontmatter 写了 template: year-2026 时选用
+ * @deps HeadSEO、year-2026/scene
+ * @gotcha 故意不引 ClientRouter：进出都是整页加载，WebGL 和监听器随页面释放，不用手写清理
+ */
+import HeadSEO from "@/components/HeadSEO.astro";
+import Scene from "@/components/year-2026/scene.astro";
+import cover from "@/assets/year-2026/og.jpg";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const back =
+  "inline-flex items-center gap-1.5 text-[15px] text-[#5d665b] transition-colors hover:text-[#20251f]";
+---
+
+<!doctype html>
+<html lang="zh-CN" class="overflow-x-clip bg-[#f4f6f3]">
+  <head>
+    <HeadSEO
+      title={title}
+      description={description}
+      type="article"
+      ogImage={new URL(cover.src, Astro.site).toString()}
+    />
+  </head>
+  <body
+    class="m-0 overflow-x-clip bg-[#f4f6f3] text-[18px] leading-[1.85] tracking-normal text-[#20251f]"
+  >
+    <nav class="mx-auto w-[min(680px,100vw-40px)] pt-8">
+      <a href="/" class={back}><span aria-hidden="true">←</span>返回博客</a>
+    </nav>
+    <article
+      class="pt-[9vh] pb-10 [&>p]:mx-auto [&>p]:my-[1.85em] [&>p]:w-[min(680px,100vw-40px)]"
+    >
+      <h1
+        class="mx-auto mb-11 w-[min(680px,100vw-40px)] text-[clamp(38px,6.4vw,64px)] leading-[1.2] font-semibold tracking-[-0.02em]"
+      >
+        {title}
+      </h1>
+      <slot />
+      <p><a href="/" class={back}><span aria-hidden="true">←</span>返回博客</a></p>
+    </article>
+    <footer>
+      <Scene name="prairie" label="一望无际的草原，风吹过草，一只蝴蝶在飞" />
+    </footer>
+  </body>
+</html>
