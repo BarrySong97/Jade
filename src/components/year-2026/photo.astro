@@ -1,0 +1,24 @@
+---
+// 年终总结 2026：正文里的单张照片。tall = 竖图；tight = 紧跟在上一张照片后面
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  tall?: boolean;
+  tight?: boolean;
+}
+const { src, alt, tall, tight } = Astro.props;
+---
+
+<Image
+  src={src}
+  alt={alt}
+  width={tall ? 840 : 1120}
+  class:list={[
+    "mx-auto mb-11 block h-auto rounded-lg bg-[#e2e6df]",
+    tall ? "w-[min(420px,100vw-40px)]" : "w-[min(560px,100vw-40px)]",
+    tight ? "-mt-7" : "mt-11",
+  ]}
+/>

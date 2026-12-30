@@ -1,0 +1,24 @@
+---
+// 年终总结 2026：能左右拖着转的车，逻辑在 car.js
+import first from "@/assets/year-2026/car/29.webp?url";
+---
+
+<div
+  id="car"
+  role="img"
+  aria-label="一台晨雾银的银河 TT，左右拖动可以转着看"
+  class="relative mx-auto my-[72px] aspect-[3.046] w-[min(900px,100vw-24px)] cursor-grab touch-pan-y overflow-hidden select-none active:cursor-grabbing"
+>
+  <img
+    src={first}
+    width="2000"
+    height="1333"
+    alt=""
+    draggable="false"
+    class="pointer-events-none absolute top-[-99.98%] left-[-19.72%] h-auto w-[138.41%] max-w-none"
+  />
+</div>
+
+<script>
+  import "./car.js";
+</script>

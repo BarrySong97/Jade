@@ -27,6 +27,8 @@ const blog = defineCollection({
       heroHeight: z.number().optional(),
       heroThumbhash: z.string().optional(),
       coverImage: z.string().optional(),
+      // 用独立页面布局的文章;不写就是普通文章页
+      template: z.enum(["year-2026"]).optional(),
     }),
 });
 
