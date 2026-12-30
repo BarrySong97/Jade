@@ -58,7 +58,8 @@
 ## 2026 年终总结
 
 - `year-2026/` 只供 [2026-overview](../../../src/content/blog/2026-overview.mdx) 使用，页面布局是 [YearReview.astro](../../../src/layouts/YearReview.astro)，由 frontmatter `template: "year-2026"` 选用，见 [ADR-0014](../../decisions/0014-year-review-2026.md)。
-- [scene.astro](../../../src/components/year-2026/scene.astro) 是五个 canvas 画面的共同容器与加载入口：打键盘 `typing.js`、流水线 `line.js`（配 `hand.js`、`arm.js`）、赌桌 `casino.js`、驾照 `license.js`、底部草原 `prairie.js`。不支持 WebGL 时对应位置留空，不影响阅读。
+- [scene.astro](../../../src/components/year-2026/scene.astro) 是五个 canvas 画面的共同容器：打键盘 `typing.js`、流水线 `line.js`（配 `hand.js`、`arm.js`）、赌桌 `casino.js`、驾照 `license.js`、底部草原 `prairie.js`。不支持 WebGL 时对应位置留空，不影响阅读。
+- `loader.astro` / `loader.js` 是进文章前的加载页，也是五个画面的加载入口；新增图片或画面要让它一起等。
 - `car.astro` / `car.js` 是 36 张图拼的一圈车；`photo-strip.astro` 照片横滑；`photo.astro` 单张照片；`hill-video.astro` 视频；`reading-card.astro` 微信读书卡片。
 - 驾照和车只在第一次滑到时轻轻动一下，之后回滚不再动（用户要求）。
 

@@ -1,0 +1,32 @@
+---
+// 年终总结 2026 的加载页：盖住整页，进度在 loader.js 里算。
+// 只有 <html data-loading> 时才显示，这个标记由 YearReview 开头的内联脚本加上，没有 JS 就不会挡住文章
+---
+
+<div
+  id="loader"
+  role="progressbar"
+  aria-label="正在加载"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  aria-valuenow="0"
+  class="invisible fixed inset-0 z-40 grid place-content-center justify-items-center bg-[#f4f6f3] opacity-0 transition-[opacity,visibility] duration-700 group-data-loading/page:visible group-data-loading/page:opacity-100 motion-reduce:transition-none"
+>
+  <div aria-hidden="true" class="text-[clamp(56px,12vw,104px)] leading-none font-semibold tracking-[-0.03em]">
+    2026
+  </div>
+  <div aria-hidden="true" class="mt-8 h-0.5 w-[min(220px,56vw)] overflow-hidden rounded-full bg-[#dce1d8]">
+    <div
+      id="loader-bar"
+      class="h-full origin-left scale-x-0 bg-[#20251f] transition-transform duration-300"
+    >
+    </div>
+  </div>
+  <div aria-hidden="true" class="mt-4 text-[14px] leading-none text-[#5d665b] tabular-nums">
+    <span id="loader-num">0</span>%
+  </div>
+</div>
+
+<script>
+  import "./loader.js";
+</script>

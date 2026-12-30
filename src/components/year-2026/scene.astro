@@ -1,5 +1,5 @@
 ---
-// 年终总结 2026 的 canvas 画面容器；打开页面后趁空闲依次加载，离开视野各自停画
+// 年终总结 2026 的 canvas 画面容器；由 loader.js 依次加载，离开视野各自停画
 type Name = "typing" | "line" | "casino" | "license" | "prairie";
 interface Props {
   name: Name;
@@ -35,25 +35,3 @@ const canvas: Record<Name, string> = {
   }
   <canvas class:list={["block w-full", canvas[name]]}></canvas>
 </div>
-
-<script>
-  const load: Record<string, () => Promise<unknown>> = {
-    typing: () => import("./typing.js"),
-    line: () => import("./line.js"),
-    casino: () => import("./casino.js"),
-    license: () => import("./license.js"),
-    prairie: () => import("./prairie.js"),
-  };
-  // 初始化一个画面要卡 0.1–0.25 秒：滑到才做会顿一下，所以打开页面后趁空闲按顺序一个个准备好
-  const idle = () =>
-    new Promise<void>((done) => {
-      if ("requestIdleCallback" in window) requestIdleCallback(() => done(), { timeout: 1500 });
-      else setTimeout(done, 200);
-    });
-  for (const el of document.querySelectorAll<HTMLElement>("[data-scene]")) {
-    const name = el.dataset.scene!;
-    // 不支持 WebGL 时那一块留空，不影响读文章
-    await load[name]().catch((error) => console.warn(name, error));
-    await idle();
-  }
-</script>
